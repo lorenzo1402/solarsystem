@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "remotion-motion-graphics": {
+      "commit": "1dcbe5e3fc6cf970bd10d3cc05f0a8a5d19d0383",
+      "computedHash": "c7799765a90eb5cb3e75b6568e8692863ef2b601625cd13058c901d04a694b4e",
+      "skillPath": "remotion-motion-graphics/SKILL.md",
+      "source": "haidrrrry/claude-remotion-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

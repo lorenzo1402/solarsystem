@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#05060d" />
+    <meta
+      name="description"
+      content="Un'esplorazione 3D interattiva del Sistema Solare: orbite, pianeti, lune e statistiche reali."
+    />
+    <title>Sistema Solare 3D · Esplorazione interattiva</title>
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='12' fill='%23ffb347'/%3E%3Cellipse cx='32' cy='32' rx='28' ry='11' fill='none' stroke='%238b7bff' stroke-width='2' transform='rotate(-24 32 32)'/%3E%3C/svg%3E" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Canvas 3D + etichette CSS2D -->
+    <div id="app"></div>
+
+    <!-- Vignettatura cinematografica -->
+    <div class="vignette" aria-hidden="true"></div>
+
+    <!-- HUD superiore -->
+    <header id="hud">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="brand-core"></span>
+          <span class="brand-ring"></span>
+        </div>
+        <div class="brand-text">
+          <h1>Sistema Solare</h1>
+          <p>Esplorazione interattiva · 3D</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="btn-controls" class="icon-btn" type="button" aria-label="Apri i controlli" aria-expanded="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M4 7h10M18 7h2M4 12h2M10 12h10M4 17h8M16 17h4" />
+            <circle cx="16" cy="7" r="2.2" />
+            <circle cx="8" cy="12" r="2.2" />
+            <circle cx="14" cy="17" r="2.2" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <button id="btn-back" class="back-btn" type="button">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M19 12H5M11 18l-6-6 6-6" />
+      </svg>
+      Vista generale
+    </button>
+
+    <!-- Pannello controlli -->
+    <aside id="controls" class="glass" aria-label="Controlli della simulazione">
+      <div class="controls-head">
+        <div>
+          <span class="eyebrow">Pannello</span>
+          <h2>Controlli</h2>
+        </div>
+        <button id="controls-close" class="icon-btn small" type="button" aria-label="Chiudi i controlli">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="control-block">
+        <div class="control-label">
+          <span>Velocità del tempo</span>
+          <output id="speed-output" for="time-range">8 g/s</output>
+        </div>
+        <input id="time-range" type="range" min="0" max="60" step="1" value="8" aria-label="Velocità del tempo" />
+        <div class="range-ticks"><span>Fermo</span><span>60 g/s</span></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="toggle-row">
+        <span class="toggle-label">Orbite</span>
+        <label class="switch">
+          <input id="toggle-orbits" type="checkbox" checked />
+          <i></i>
+        </label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Etichette</span>
+        <label class="switch">
+          <input id="toggle-labels" type="checkbox" checked />
+          <i></i>
+        </label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Cintura di asteroidi</span>
+        <label class="switch">
+          <input id="toggle-asteroids" type="checkbox" checked />
+          <i></i>
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="control-block">
+        <div class="control-label"><span>Scala del sistema</span></div>
+        <div class="scale-switch" role="group" aria-label="Scala del sistema">
+          <button class="scale-btn active" type="button" data-scale="comfort">Comoda</button>
+          <button class="scale-btn" type="button" data-scale="real">Reale</button>
+        </div>
+        <p class="control-note">Nella scala reale i pianeti diventano puntini: usa la barra in basso.</p>
+      </div>
+
+      <button id="audio-btn" class="audio-btn" type="button" aria-pressed="false">
+        <span class="audio-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="audio-text">Musica ambient</span>
+        <span class="audio-state">OFF</span>
+      </button>
+    </aside>
+
+    <!-- Pannello statistiche -->
+    <aside id="info-panel" aria-hidden="true" aria-live="polite">
+      <button id="panel-close" class="panel-close" type="button" aria-label="Chiudi il pannello">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+      <div class="panel-scroll" id="panel-content"></div>
+    </aside>
+
+    <!-- Barra di navigazione pianeti -->
+    <nav id="planet-nav" aria-label="Vai a un pianeta"></nav>
+
+    <div id="hint">
+      <kbd>Trascina</kbd> per orbitare <span>·</span> <kbd>Scroll</kbd> per zoom
+      <span>·</span> clicca un pianeta
+    </div>
+
+    <!-- Schermata di caricamento -->
+    <div id="loader">
+      <div class="loader-glow" aria-hidden="true"></div>
+      <div class="loader-orbit orbit-1" aria-hidden="true"><i></i></div>
+      <div class="loader-orbit orbit-2" aria-hidden="true"><i></i></div>
+      <div class="loader-orbit orbit-3" aria-hidden="true"><i></i></div>
+
+      <div class="loader-inner">
+        <span class="loader-kicker">Esplorazione interattiva</span>
+        <h1 class="loader-title">Sistema<br /><span>Solare</span></h1>
+        <p class="loader-sub">Un viaggio tra otto mondi</p>
+
+        <div class="loader-bar" role="progressbar" aria-label="Caricamento" aria-valuemin="0" aria-valuemax="100" id="loader-progress">
+          <span id="loader-fill"></span>
+        </div>
+        <div class="loader-meta">
+          <span id="loader-status">Inizializzazione</span>
+          <span id="loader-pct">0%</span>
+        </div>
+      </div>
+
+      <div class="loader-credit">Texture planetarie · Solar System Scope / NASA</div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
