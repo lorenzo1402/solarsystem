@@ -1,19 +1,35 @@
 {
   "name": "solar-system-3d",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "description": "Esplorazione 3D interattiva del Sistema Solare con Vite, Three.js e GSAP: orbite, pianeti, lune, anelli e statistiche reali.",
   "type": "module",
-  "private": "true",
+  "private": true,
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "keywords": [
+    "solar-system",
+    "threejs",
+    "webgl",
+    "3d",
+    "vite",
+    "gsap",
+    "space",
+    "astronomy",
+    "interactive"
+  ],
+  "author": "lorenzo1402",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lorenzo1402/solarsystem.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lorenzo1402/solarsystem/issues"
+  },
+  "homepage": "https://github.com/lorenzo1402/solarsystem#readme",
   "dependencies": {
     "gsap": "^3.15.1",
     "three": "^0.187.0"

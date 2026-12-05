@@ -12,6 +12,33 @@
 
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='12' fill='%23ffb347'/%3E%3Cellipse cx='32' cy='32' rx='28' ry='11' fill='none' stroke='%238b7bff' stroke-width='2' transform='rotate(-24 32 32)'/%3E%3C/svg%3E" />
 
+    <!-- Stile critico inline: evita il flash bianco prima del CSS -->
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #020308;
+        color: #e9edff;
+      }
+
+      body {
+        overflow: hidden;
+      }
+
+      #loader {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(180deg, #06070f, #03040a 70%);
+      }
+    </style>
+
+    <!-- CSS bloccante nel <head>: niente FOUC, lo scheletro non viene mai mostrato -->
+    <link rel="stylesheet" href="/src/style.css" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -163,6 +190,11 @@
       </div>
 
       <div class="loader-credit">Texture planetarie · Solar System Scope / NASA</div>
+      <noscript>
+        <p class="loader-credit" style="bottom: 52px; color: #ffb347">
+          Attiva JavaScript per esplorare il Sistema Solare in 3D.
+        </p>
+      </noscript>
     </div>
 
     <script type="module" src="/src/main.js"></script>

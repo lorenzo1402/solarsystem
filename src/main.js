@@ -8,7 +8,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
 import gsap from 'gsap';
-import './style.css';
+// Il foglio di stile è caricato da index.html come CSS bloccante (niente FOUC).
 
 import { createSolarSystem, PLANETS, SUN } from './planets.js';
 import {
